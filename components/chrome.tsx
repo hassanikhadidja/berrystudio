@@ -40,7 +40,7 @@ export function Header() {
           <Logo className="h-[34px] w-auto" />
         </Link>
         <ul
-          className={`${open ? "menu-pop flex" : "hidden"} absolute top-[calc(100%+8px)] right-3 z-50 w-[min(260px,calc(100vw-24px))] flex-col rounded-[14px] border border-line bg-card p-2 shadow-[0_16px_40px_#00000022] min-[980px]:static min-[980px]:flex min-[980px]:w-auto min-[980px]:flex-row min-[980px]:items-center min-[980px]:gap-5 min-[980px]:border-0 min-[980px]:bg-transparent min-[980px]:p-0 min-[980px]:shadow-none`}
+          className={`${open ? "menu-pop flex" : "hidden"} absolute top-[calc(100%+8px)] right-3 z-50 w-[min(260px,calc(100%-24px))] flex-col rounded-[14px] border border-line bg-card p-2 shadow-[0_16px_40px_#00000022] min-[980px]:static min-[980px]:flex min-[980px]:w-auto min-[980px]:flex-row min-[980px]:items-center min-[980px]:gap-5 min-[980px]:border-0 min-[980px]:bg-transparent min-[980px]:p-0 min-[980px]:shadow-none`}
         >
           {navLinks.map((link) => {
             const onPage = link.href === pathname;
