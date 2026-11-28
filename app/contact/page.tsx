@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { ContactForm } from "@/components/contact-form";
+
+export const metadata: Metadata = {
+  title: "Start your project",
+  description: "Tell Berry Studio about your project and get a reply by email.",
+};
+
+export default function ContactPage() {
+  return (
+    <article className="mx-auto max-w-[640px] px-[18px] py-10 pb-14">
+      <Link href="/" className="mb-6 inline-block text-sm font-bold text-berry">
+        ← BACK TO HOME
+      </Link>
+      <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-berry uppercase">Contact</span>
+      <h1 className="mb-2 text-[clamp(32px,6vw,48px)]">
+        Start your <span className="text-berry">project</span>
+      </h1>
+      <p className="mb-6 text-mut">Tell me about it and I&apos;ll get back to you.</p>
+      <Suspense fallback={<p className="text-sm font-semibold text-berry">Loading...</p>}>
+        <ContactForm />
+      </Suspense>
+    </article>
+  );
+}

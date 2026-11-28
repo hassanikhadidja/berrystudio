@@ -1,0 +1,35 @@
+{
+  "brand": "Berry Studio",
+  "tagline": "Websites with a bit of flavor.",
+  "deck_title": "final identity",
+  "final": true,
+  "greyscale": false,
+  "brand_color": "#E8202A",
+  "tile_color": "#E8202A",
+  "date": "2026-11-22",
+  "brief": "A one-person studio making websites for local shops. The mark has to work on a proposal, a site header, and an Instagram avatar. Premium and bold.",
+  "adjectives": ["premium", "bold", "clear"],
+  "criteria": "BS reads at a glance, the name can sit beside it, and it still holds as a small icon.",
+  "industry": "services",
+  "nav": ["Work", "About", "Contact"],
+  "mockups": ["website", "business-card", "social", "app-icon", "signage", "favicon-tab"],
+  "concepts": [
+    {
+      "name": "Pair",
+      "symbol": "bs-symbol.svg",
+      "lockup": "bs-horizontal-color.svg",
+      "symbol_on_tile": "web/bs-symbol-app-icon.svg",
+      "idea": "B and S, set tight, are the mark.",
+      "rationale": [
+        "The two letters are the logo",
+        "Berry carries the monogram, Ink carries the name",
+        "The same monogram is the favicon and the app icon"
+      ]
+    }
+  ],
+  "recommendation": "Pair is the logo. Use the horizontal lockup everywhere the name fits, and the monogram alone when it does not.",
+  "next_steps": [
+    "Confirm Berry against a printed swatch before any press run",
+    "Replace Bahnschrift outlines if the logo needs a face licensed for logos"
+  ]
+}

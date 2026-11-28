@@ -1,0 +1,730 @@
+export const contactEmail = "contact@exemple.com";
+const whatsappMessage = "Hi Berry, I have a project I'd like to talk about.";
+export const whatsappUrl = `https://wa.me/15483993923?text=${encodeURIComponent(whatsappMessage)}`;
+
+export const mascot = {
+  src: "/berry/mascot.png",
+  width: 640,
+  height: 835,
+  alt: "Berry mascot",
+} as const;
+
+export type Sprite = {
+  src: string;
+  alt: string;
+};
+
+const sprite = (src: string, alt: string): Sprite => ({
+  src: `/berry/${src}`,
+  alt,
+});
+
+export const navLinks = [
+  { href: "/about", label: "About" },
+  { href: "/#skills", label: "Skills", tone: "red" as const },
+  { href: "/#achievements", label: "Certifications" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#ideas", label: "Ideas", tone: "red" as const },
+  { href: "/#reviews", label: "Reviews" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/#follow", label: "Follow", tone: "red" as const },
+  { href: "/contact", label: "Contact", tone: "red" as const },
+];
+
+export const marquee = [
+  "REACT",
+  "REDUX",
+  "NEXT.JS",
+  "TYPESCRIPT",
+  "NODE.JS",
+  "EXPRESS",
+  "MONGODB",
+  "TAILWIND",
+  "SEO",
+  "PYTHON",
+  "CUDA",
+  "FLUTTER",
+  "LINUX",
+  "CYBERSECURITY",
+];
+
+export const skillGroups: { title: string; icon: Sprite; items: string[] }[] = [
+  {
+    title: "Web",
+    icon: sprite("idea-admin.png", ""),
+    items: [
+      "SEO",
+      "Admin panel",
+      "Fixing and refining existing code",
+      "Connecting a domain",
+    ],
+  },
+  {
+    title: "Dev",
+    icon: sprite("skill-dev.png", ""),
+    items: [
+      "React",
+      "Redux",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "Tailwind CSS",
+      "HTML/CSS/JS",
+      "Python",
+      "C",
+      "Java",
+      "PHP",
+      "Dart & Flutter",
+      "OOP",
+    ],
+  },
+  {
+    title: "Databases",
+    icon: sprite("skill-db.png", ""),
+    items: ["MongoDB", "SQL", "MySQL", "phpMyAdmin", "PL/SQL"],
+  },
+  {
+    title: "Networking & systems",
+    icon: sprite("skill-net.png", ""),
+    items: ["Networking", "Cisco", "Linux", "Windows Admin", "HPC", "SSL"],
+  },
+  {
+    title: "Parallel computing",
+    icon: sprite("skill-parallel.png", ""),
+    items: ["CUDA", "GPU", "Parallel Computing"],
+  },
+  {
+    title: "Cybersecurity",
+    icon: sprite("skill-cyber.png", ""),
+    items: ["Network Security", "Cryptography", "Wireless Security", "Windows Security"],
+  },
+];
+
+export const achievements: { title: string; by: string; icon: Sprite }[] = [
+  {
+    title: "Introduction to CUDA Parallel Computing in C/C++",
+    by: "NVIDIA",
+    icon: sprite("logo-nvidia.webp", "NVIDIA"),
+  },
+  {
+    title: "CCNA 1 – Introduction to Networks",
+    by: "Cisco",
+    icon: sprite("logo-cisco.png", "Cisco"),
+  },
+  {
+    title: "Master's Degree",
+    by: "Software Engineering",
+    icon: sprite("logo-degree.png", "Software Engineering"),
+  },
+  {
+    title: "Advanced Digital Marketing with AI skills",
+    by: "Meta Certified",
+    icon: sprite("logo-meta.png", "Meta"),
+  },
+];
+
+export type StackGroup = { label: string; items: string[] };
+
+export type ProjectGroup = "client" | "personal";
+
+export type ProjectShot = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+export type Project = {
+  slug: string;
+  number: number;
+  group: ProjectGroup;
+  title: string;
+  category: string;
+  summary: string;
+  cardLine: string;
+  tags: string[];
+  url?: string;
+  code?: string;
+  shots?: ProjectShot[];
+  story: string;
+  features: string[];
+  stack: StackGroup[];
+};
+
+export const projects: Project[] = [
+  {
+    slug: "badee",
+    number: 1,
+    group: "client",
+    title: "Badee Beauty",
+    category: "E-COMMERCE · DESIGN + DEV",
+    summary: "A beauty online store with a full catalog, cart and contact form.",
+    cardLine: "Beauty e-commerce website.",
+    tags: ["React", "Redux", "E-commerce"],
+    url: "https://badeee.netlify.app/",
+    code: "https://github.com/hassanikhadidja/BADEE-BEAUTY-FRONTEND",
+    shots: [
+      {
+        src: "/berry/badee-shot.jpg",
+        alt: "Badee Beauty online store, with the homepage and a note that it is a live store with 50+ products, a cart, and a mobile-first layout.",
+        width: 1024,
+        height: 576,
+      },
+    ],
+    story:
+      "Badee Beauty is a beauty e-commerce website that I designed and developed from the first sketch to the deployed store.",
+    features: [
+      "Catalog of 50+ products",
+      "Shopping cart",
+      "Contact form sending emails through EmailJS",
+      "Accounts, orders, blog and hero content served by a separate REST API with JWT authentication",
+    ],
+    stack: [
+      { label: "FRONT-END", items: ["React 18", "React Router 7", "Redux Toolkit", "Axios", "EmailJS"] },
+      { label: "BACK-END", items: ["REST API", "JWT auth"] },
+      { label: "HOSTING", items: ["Netlify"] },
+    ],
+  },
+  {
+    slug: "vesper",
+    number: 2,
+    group: "personal",
+    title: "Vesper",
+    category: "AI APP · FULL STACK",
+    summary: "Interactive storytelling powered by AI, with characters and chat-based play.",
+    cardLine: "AI-powered interactive storytelling, full stack.",
+    tags: ["Next.js", "AI", "MongoDB"],
+    url: "https://chatbot-frontend-olive-kappa.vercel.app/",
+    code: "https://github.com/hassanikhadidja/chatbot-frontend",
+    shots: [
+      {
+        src: "/berry/vesper-shot.jpg",
+        alt: "Vesper screens: a new story setup, and settings for theme and story preferences.",
+        width: 1024,
+        height: 576,
+      },
+    ],
+    story:
+      "Vesper is a full stack app where you play interactive stories with AI characters. Stories, play sessions, settings and profiles are all saved in MongoDB.",
+    features: [
+      "Stories with characters, played as a chat",
+      "AI story generation with fallback models through OpenRouter",
+      "Guest sessions and JWT accounts",
+      "Themes and Arabic translation",
+      "Image uploads with Cloudinary",
+    ],
+    stack: [
+      {
+        label: "FRONT-END",
+        items: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Radix UI"],
+      },
+      {
+        label: "BACK-END",
+        items: [
+          "Node.js",
+          "Express 5",
+          "MongoDB + Mongoose",
+          "JWT + bcrypt",
+          "Multer + Cloudinary",
+          "OpenRouter",
+        ],
+      },
+      { label: "HOSTING", items: ["Vercel / Netlify (serverless)"] },
+    ],
+  },
+  {
+    slug: "ajbloks",
+    number: 3,
+    group: "client",
+    title: "AJBloks",
+    category: "E-COMMERCE · BRAND IDENTITY",
+    summary: "A website, logo and brand identity for a plastic injection toy manufacturer.",
+    cardLine: "Website and brand identity for a toy manufacturer.",
+    tags: ["Next.js", "E-commerce", "Branding"],
+    url: "https://ajbloks-frontend-3xpe.vercel.app/",
+    code: "https://github.com/hassanikhadidja/ajbloks-frontend",
+    shots: [
+      {
+        src: "/berry/ajbloks-shot.jpg",
+        alt: "AJBloks toy store homepage, with age filters and an outdoor toys banner.",
+        width: 1024,
+        height: 576,
+      },
+    ],
+    story:
+      "AJBloks makes toys through plastic injection. I created its website, its logo and its brand identity. The site is inspired by Toys R Us and built to be playful for kids and practical for parents.",
+    features: [
+      "Product catalog and checkout",
+      "TikTok-style scrolling videos",
+      "Printable activity PDFs for children",
+      "Detailed admin dashboard",
+      "Email system (Resend)",
+      "Loyalty card linked to order status",
+    ],
+    stack: [
+      {
+        label: "STACK",
+        items: [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS 4",
+          "Next.js API routes",
+          "MongoDB + Mongoose",
+        ],
+      },
+      { label: "SERVICES", items: ["JWT + bcrypt", "Cloudinary", "Resend"] },
+      { label: "BRAND", items: ["Logo", "Visual identity"] },
+    ],
+  },
+  {
+    slug: "wellnest",
+    number: 4,
+    group: "client",
+    title: "WELLNEST",
+    category: "FULL STACK WEBSITE · ALGIERS",
+    summary: "A family nutrition website built on a split front-end and API architecture.",
+    cardLine: "Family nutrition website, Algiers.",
+    tags: ["Next.js", "Express", "MongoDB"],
+    url: "https://wellnest-hazel.vercel.app/",
+    code: "https://github.com/hassanikhadidja/wellnest",
+    shots: [
+      {
+        src: "/berry/wellnest-shot.jpg",
+        alt: "WELLNEST homepage, with the family nutrition logo and a mother and children at the table.",
+        width: 1024,
+        height: 576,
+      },
+    ],
+    story:
+      "WELLNEST is a nutrition website for families in Algiers. The Next.js front-end talks to a separate Express API, with MongoDB behind it.",
+    features: [
+      "Local JSON nutrition data",
+      "Email sending through Next.js API routes (Nodemailer)",
+      "User authentication with JWT",
+      "Spreadsheet handling with xlsx",
+      "Media storage with Cloudinary",
+    ],
+    stack: [
+      {
+        label: "FRONT-END",
+        items: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Nodemailer", "xlsx"],
+      },
+      {
+        label: "BACK-END",
+        items: [
+          "Node.js 18+",
+          "Express 5",
+          "MongoDB + Mongoose 9",
+          "JWT + bcrypt",
+          "Multer + Cloudinary",
+        ],
+      },
+      { label: "HOSTING", items: ["Vercel"] },
+    ],
+  },
+  {
+    slug: "racelia",
+    number: 5,
+    group: "client",
+    title: "Racélia",
+    category: "FULL STACK WEBSITE",
+    summary:
+      "A luxury fashion store for an Algerian e-commerce company, built as a Next.js shop in front of a separate API.",
+    cardLine: "Luxury fashion store for an Algerian e-commerce company.",
+    tags: ["Next.js", "Express", "MongoDB"],
+    url: "https://racelia-f.vercel.app/#home",
+    code: "https://github.com/hassanikhadidja/racelia-F",
+    shots: [
+      {
+        src: "/berry/racelia-shot.jpg",
+        alt: "Racélia fashion store: product categories, a handbag, and the shop menu.",
+        width: 1024,
+        height: 576,
+      },
+    ],
+    story:
+      "RACÈLIA is the online store for the RACÈLIA fashion house (L'ART DU GESTE, collection 2026): bags, shoes, accessories, fragrance, kids, bridal, and hammam. The Next.js front-end talks to a separate Express API, with MongoDB behind it. Product photos live on Cloudinary. Both apps run on Vercel, and the public site is racelia.com.",
+    features: [
+      "Catalog by world (femme, homme, enfants, mariée, hammam, sacs, shoes, parfums, and a wholesale catalogue), with search, product pages, and a wishlist.",
+      "Shopping bag and checkout for Algerian wilayas and communes, with cash on delivery plus Visa, Mastercard, PayPal, CIB, and Edahabia.",
+      "Prices stored in DZD and shown in DZD, euro, or dollar. The shop is in French and English.",
+      "Customer accounts: profile, order history, reviews, returns, gift cards, and a loyalty discount at checkout.",
+      "Admin dashboard for products, orders, users, blogs, boutiques, collected emails, reviews, and RACÈLIASTYLE looks.",
+      "Boutique list (shops, corners, ateliers) managed from the dashboard and shown on the storefront.",
+    ],
+    stack: [
+      { label: "FRONT-END", items: ["Next.js 16", "React 19", "CSS"] },
+      {
+        label: "BACK-END",
+        items: [
+          "Node.js",
+          "Express 5",
+          "MongoDB Atlas with Mongoose",
+          "JWT auth",
+          "Cloudinary image uploads",
+        ],
+      },
+      {
+        label: "HOSTING",
+        items: ["Vercel"],
+      },
+    ],
+  },
+  {
+    slug: "wedding-invitation",
+    number: 6,
+    group: "personal",
+    title: "Wedding Invitation",
+    category: "FRONT-END · ANIMATION",
+    summary: "An animated online wedding invitation you share with a link.",
+    cardLine: "Animated online invitation with a language switch and RSVP form.",
+    tags: ["Next.js", "Animation", "Demo"],
+    url: "https://wedding-card-demo2.vercel.app/weddinginvitation.html",
+    code: "https://github.com/hassanikhadidja/wedding-card-demo2",
+    shots: [
+      {
+        src: "/berry/wedding-scroll-1.jpg",
+        alt: "Wedding invitation screens: floral cover for Alex and Diane, and the dress code page.",
+        width: 1024,
+        height: 576,
+      },
+      {
+        src: "/berry/wedding-scroll-2b.jpg",
+        alt: "Wedding invitation screens: wax-seal envelope, a note that the invitation is exclusively for you, and the lakeside cover for Alex and Diane.",
+        width: 1024,
+        height: 576,
+      },
+    ],
+    story:
+      "A demo of an online wedding invitation. Guests open an animated envelope, read the details in their language and fill in an RSVP form.",
+    features: [
+      "Animated envelope opening and a confetti celebration",
+      "Language switch",
+      "RSVP form that checks the fields in the browser (demo: replies are not saved yet)",
+      "Embedded Google Map and an add-to-Google-Calendar link",
+      "Elegant fonts: Great Vibes, Cormorant Garamond and Montserrat",
+    ],
+    stack: [
+      {
+        label: "FRONT-END",
+        items: [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "HTML5 + CSS animations",
+          "Vanilla JavaScript",
+          "Canvas confetti",
+          "Tailwind CSS 4",
+        ],
+      },
+      { label: "HOSTING", items: ["Vercel"] },
+    ],
+  },
+  {
+    slug: "digital-shop",
+    number: 7,
+    group: "personal",
+    title: "Digital Shop (Etsy-style)",
+    category: "CONCEPT · E-COMMERCE UI/UX",
+    summary: "A marketplace app concept for digital coloring packs, inspired by Etsy.",
+    cardLine: "Marketplace concept for digital coloring packs.",
+    tags: ["Concept", "E-commerce", "UI/UX"],
+    code: "",
+    story:
+      "A shop concept for selling digital coloring packs, designed from screenshots of a marketplace app and branded Berry Studio. It covers the whole journey from browsing to buying.",
+    features: [
+      "Home and shop pages with category pills and scrolling banners",
+      "Product page with an image carousel, reviews and description",
+      "Cart, log in and sign up, with show and hide password",
+      "Account area: messages with the store owner, notifications, reviews, downloads, purchases and gift cards",
+      "Admin dashboard: users, products, top sales and totals",
+    ],
+    stack: [{ label: "TYPE", items: ["Concept", "E-commerce", "UI/UX"] }],
+  },
+  {
+    slug: "berry-link-page",
+    number: 9,
+    group: "personal",
+    title: "Berry Link Page",
+    category: "CONCEPT · LINK-IN-BIO",
+    summary: "A Linktree-style page for Berry, Graphic Designer.",
+    cardLine: "Link-in-bio page for Berry, Graphic Designer.",
+    tags: ["Concept", "UI", "Social"],
+    code: "",
+    story:
+      "A link-in-bio page with the strawberry avatar, a share button and the Berry Studio logo. It gathers socials and products in one place.",
+    features: [
+      "Profile with avatar, name and title",
+      "Links to YouTube, Instagram, TikTok and Pinterest",
+      "Cards for Canva social templates, coloring books, PPTX presentations and a Canva training",
+      'A "Let\'s collab!" card and a final call to action',
+    ],
+    stack: [{ label: "TYPE", items: ["Concept", "UI design", "Social media"] }],
+  },
+  {
+    slug: "my-portfolio",
+    number: 10,
+    group: "personal",
+    title: "My Portfolio",
+    category: "WEBSITE · PORTFOLIO",
+    summary: "A bilingual portfolio website in English and French.",
+    cardLine: "My bilingual portfolio website, English and French.",
+    tags: ["React", "Vite", "Framer Motion"],
+    url: "https://portfolio-ruddy-six-33.vercel.app/",
+    code: "https://github.com/hassanikhadidja/portfolio",
+    shots: [
+      {
+        src: "/berry/portfolio-shot.jpg",
+        alt: "Berry Studio portfolio homepage, with the strawberry mascot, project inquiry button, and client notes.",
+        width: 1024,
+        height: 576,
+      },
+    ],
+    story:
+      "My personal portfolio, built as a fast single-page app with smooth page transitions. It presents my projects and lets visitors contact me or request a project.",
+    features: [
+      "English and French versions",
+      "Smooth animations and page transitions",
+      "A page with details for each project",
+      "Project request form (Tally) and a contact form that saves to Google Sheets",
+      "Images served from Cloudinary",
+    ],
+    stack: [
+      {
+        label: "FRONT-END",
+        items: ["React 19", "Vite", "React Router 7", "Framer Motion", "Tailwind CSS"],
+      },
+      { label: "SERVICES", items: ["Cloudinary", "Tally", "Google Sheets"] },
+      { label: "HOSTING", items: ["Vercel"] },
+    ],
+  },
+];
+
+export function getProject(slug: string) {
+  return projects.find((project) => project.slug === slug);
+}
+
+export function projectNeighbors(slug: string) {
+  const index = projects.findIndex((project) => project.slug === slug);
+  if (index < 0) return { prev: projects[projects.length - 1], next: projects[0] };
+  return {
+    prev: projects[(index + projects.length - 1) % projects.length],
+    next: projects[(index + 1) % projects.length],
+  };
+}
+
+export const ideas: {
+  title: string;
+  type: string;
+  price: string;
+  text: string;
+  icon: Sprite;
+  cta: string;
+}[] = [
+  {
+    title: "Portfolio",
+    type: "Personal portfolio",
+    price: "FROM $150",
+    text: "Show your work on a site that feels like you.",
+    icon: sprite("idea-portfolio.png", ""),
+    cta: "Start this project →",
+  },
+  {
+    title: "E-commerce store",
+    type: "Online store / e-commerce",
+    price: "FROM $600",
+    text: "Catalog, cart, checkout and an admin dashboard.",
+    icon: sprite("idea-store.png", ""),
+    cta: "Start this project →",
+  },
+  {
+    title: "Landing page",
+    type: "Landing page",
+    price: "FROM $100",
+    text: "One page, one goal: turn visitors into clients.",
+    icon: sprite("idea-landing.png", ""),
+    cta: "Start this project →",
+  },
+  {
+    title: "Wedding invitation",
+    type: "Wedding invitation",
+    price: "FROM $80",
+    text: "An animated online invitation you share with a link.",
+    icon: sprite("idea-wedding.png", ""),
+    cta: "Start this project →",
+  },
+  {
+    title: "Business website",
+    type: "Brand / company website",
+    price: "FROM $300",
+    text: "A clear, professional site for your company or brand.",
+    icon: sprite("idea-business.png", ""),
+    cta: "Start this project →",
+  },
+  {
+    title: "Booking website",
+    type: "Web app / platform",
+    price: "FROM $500",
+    text: "Let clients book appointments online.",
+    icon: sprite("idea-booking.png", ""),
+    cta: "Start this project →",
+  },
+  {
+    title: "AI chatbot app",
+    type: "Web app / platform",
+    price: "FROM $700",
+    text: "Chat or storytelling apps powered by AI.",
+    icon: sprite("idea-chat.png", ""),
+    cta: "Start this project →",
+  },
+  {
+    title: "Admin dashboard",
+    type: "Web app / platform",
+    price: "FROM $500",
+    text: "Manage your orders, users and content in one place.",
+    icon: sprite("idea-admin.png", ""),
+    cta: "Start this project →",
+  },
+  {
+    title: "Logo & brand identity",
+    type: "Logo / brand identity",
+    price: "FROM $60",
+    text: "A logo, colors and a visual style that people remember.",
+    icon: sprite("idea-logo.png", ""),
+    cta: "Start this project →",
+  },
+  {
+    title: "Your own idea",
+    type: "Other",
+    price: "CUSTOM QUOTE",
+    text: "Something else in mind? Tell me and we will shape it together.",
+    icon: sprite("idea-custom.png", ""),
+    cta: "Let's talk →",
+  },
+];
+
+export const businessTypes: { value: string; label: string; icon: Sprite }[] = [
+  { value: "Online store / e-commerce", label: "Online store", icon: sprite("idea-store.png", "") },
+  { value: "Brand / company website", label: "Brand website", icon: sprite("idea-business.png", "") },
+  { value: "Web app / platform", label: "Web app", icon: sprite("idea-admin.png", "") },
+  { value: "Personal portfolio", label: "Portfolio", icon: sprite("idea-portfolio.png", "") },
+  { value: "Logo / brand identity", label: "Brand identity", icon: sprite("idea-logo.png", "") },
+  { value: "Landing page", label: "Landing page", icon: sprite("idea-landing.png", "") },
+  { value: "Wedding invitation", label: "Wedding invitation", icon: sprite("idea-wedding.png", "") },
+  { value: "Other", label: "Other", icon: sprite("idea-custom.png", "") },
+];
+
+export const reviews = [
+  {
+    quote:
+      "Berry took care of everything: the website, the logo and our brand identity. The result is colorful, playful and exactly the toy-store feel we wanted.",
+    initial: "A",
+    name: "AJBloks · Toy manufacturer",
+    color: "#E8202A",
+  },
+  {
+    quote:
+      "Berry designed and built our online store from scratch. The catalog, the cart and the contact form all work smoothly, and the design fits our brand.",
+    initial: "B",
+    name: "Badee Beauty · Beauty store",
+    color: "#E8202A",
+  },
+  {
+    quote:
+      "Berry turned our idea into a clean, easy-to-use nutrition website. Communication was clear from start to finish and the final result looks professional.",
+    initial: "W",
+    name: "WELLNEST · Family nutrition, Algiers",
+    color: "#E8202A",
+  },
+];
+
+export const faqs: { q: string; a: string }[] = [
+  {
+    q: "How does it work?",
+    a: "1. Brief: you tell me your goal, your content and examples you like.\n2. Design: I show you a first look so you can approve it.\n3. Build: I develop it and share progress along the way.\n4. Launch: we test everything together, then go live.",
+  },
+  {
+    q: "How long does a project take?",
+    a: "Landing pages and invitations usually take a few days. Stores and apps take a few weeks, depending on their size.",
+  },
+  {
+    q: "How does payment work?",
+    a: "A deposit to start the project, and the rest when it is delivered.",
+  },
+  {
+    q: "Can I ask for changes?",
+    a: "Yes. A few rounds of changes are included, so the result matches what you imagined.",
+  },
+  {
+    q: "Do you handle hosting and domain?",
+    a: "Yes. I can set up hosting and a domain name for you, or deploy on the ones you already have.",
+  },
+  {
+    q: "What do you need from me to start?",
+    a: "Your goal, your content (text, logo, images) and a few examples of sites you like.",
+  },
+  {
+    q: "Which languages do you work in?",
+    a: "English, French and Arabic.",
+  },
+  {
+    q: "Do you help after the launch?",
+    a: "Yes. I can fix issues, update content and add new features when you need them.",
+  },
+];
+
+export const socials: { name: string; handle: string; href: string; icon: Sprite; shadow: string }[] = [
+  {
+    name: "INSTAGRAM",
+    handle: "@strawb.dev",
+    href: "https://www.instagram.com/strawb.dev/",
+    icon: sprite("social-instagram.png", ""),
+    shadow: "#E1306C",
+  },
+  {
+    name: "TIKTOK",
+    handle: "@strawb.dev",
+    href: "https://www.tiktok.com/@strawb.dev",
+    icon: sprite("social-tiktok.png", ""),
+    shadow: "#25F4EE",
+  },
+  {
+    name: "YOUTUBE",
+    handle: "@berry.studiodev",
+    href: "https://www.youtube.com/channel/UCEt7mRObbZ4R8yUAltu7APQ",
+    icon: sprite("social-youtube.png", ""),
+    shadow: "#E8202A",
+  },
+  {
+    name: "WHATSAPP",
+    handle: "+1 (548) 399-3923",
+    href: whatsappUrl,
+    icon: sprite("social-whatsapp.png", ""),
+    shadow: "#25D366",
+  },
+];
+
+export const aboutSheet = [
+  ["CLASS", "Full-stack developer"],
+  ["MAIN SKILLS", "React, Next.js, Node.js, TypeScript, MongoDB"],
+  ["SIDE QUESTS", "UI design, branding, content writing"],
+  ["LANGUAGES", "English, French, Arabic"],
+  ["EDUCATION", "Master's in Software Engineering"],
+  ["CERTIFIED", "NVIDIA CUDA, Cisco CCNA 1, Master's Degree in Software Engineering, Meta Digital Marketing"],
+] as const;
+
+export const mascotLines = [
+  "Hi, I am Berry!",
+  "Ship it!",
+  "Coffee + code = ♥",
+  "Bug? What bug?",
+  "Press START!",
+];
+
+export function cardShadow(index: number) {
+  return ["shadow-[5px_5px_0_#1A7BFF]", "shadow-[5px_5px_0_#E8202A]", "shadow-[5px_5px_0_#3FAE3F]"][
+    index % 3
+  ];
+}
