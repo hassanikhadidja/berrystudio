@@ -1,22 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #ffffff;
-  --card: #ffffff;
-  --ink: #111111;
-  --mut: #5f6368;
-  --line: #e5e5e8;
-  --berry: #e8202a;
-  --night: #0b0c12;
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
   --bg: #0b0c12;
   --card: #14161f;
   --ink: #f5f5f7;
   --mut: #9aa0ab;
   --line: #262833;
+  --berry: #e8202a;
+  --night: #0b0c12;
   color-scheme: dark;
 }
 
@@ -45,6 +36,8 @@
 }
 
 html {
+  max-width: 100%;
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
@@ -136,18 +129,11 @@ h3 {
 }
 
 .section-berry {
-  background: #fef0f0;
-}
-
-:root[data-theme="dark"] .section-berry {
   background: #1b0d14;
 }
 
-a.card,
-.card-link {
-  transition:
-    transform 0.15s ease,
-    border-color 0.15s ease;
+:root[data-theme="light"] .section-berry {
+  background: #fef0f0;
 }
 
 a.card:hover,
@@ -269,7 +255,8 @@ a.card:hover,
 }
 
 .marquee {
-  overflow: hidden;
+  max-width: 100%;
+  overflow-x: clip;
   background: var(--berry);
   color: #fff;
   padding: 10px 0;
@@ -286,8 +273,8 @@ a.card:hover,
 }
 
 .cert-marquee {
-  overflow: hidden;
-  margin-inline: -18px;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .cert-track {

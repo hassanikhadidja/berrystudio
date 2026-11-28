@@ -41,7 +41,7 @@ export function Hero() {
         </div>
         <div className="relative mt-2 flex min-h-0 w-full max-w-[440px] flex-1 items-center justify-center">
           <div
-            className={`pointer-events-none absolute top-2 left-1/2 z-[3] -translate-x-1/2 rounded-xl bg-white px-3 py-2 text-sm font-semibold whitespace-nowrap text-ink transition ${bubble ? "opacity-100" : "opacity-0"}`}
+            className={`pointer-events-none absolute top-2 left-1/2 z-[3] -translate-x-1/2 rounded-xl bg-white px-3 py-2 text-sm font-semibold whitespace-nowrap text-[#111] transition ${bubble ? "opacity-100" : "opacity-0"}`}
           >
             {quote}
           </div>

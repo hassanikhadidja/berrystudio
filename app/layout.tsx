@@ -22,24 +22,25 @@ export const viewport: Viewport = {
   themeColor: "#E8202A",
 };
 
-const themeBoot = `(function(){try{var t=localStorage.getItem("bs-theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}})();`;
+const themeBoot = `(function(){try{if(localStorage.getItem("bs-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-theme="dark"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${barlow.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col overflow-x-hidden bg-bg text-base leading-[1.6] text-ink">
+      <body className="flex min-h-full flex-col bg-bg text-base leading-[1.6] text-ink">
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
         <a className="skip-link" href="#main">
           Skip to content
         </a>
         <ScrollProgress />
         <Header />
-        <main id="main" className="flex-1">
+        <main id="main" className="min-w-0 max-w-full flex-1">
           {children}
         </main>
         <Footer />

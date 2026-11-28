@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
-import { businessTypes, contactEmail } from "@/lib/site";
+import { businessTypes } from "@/lib/site";
 import { PixelImage, PixelLink } from "@/components/ui";
 
 const emailPattern = /^\S+@\S+\.\S+$/;
@@ -22,19 +22,40 @@ function ContactFields({ presetType, idea }: { presetType: string; idea: string 
   const [budget, setBudget] = useState("");
   const [message, setMessage] = useState(idea ? `I would like a ${idea}.` : "");
   const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!name.trim() || !emailPattern.test(email.trim()) || !business || !message.trim()) {
       setError("> Please fill in your name, a valid email, a business type and a message.");
       return;
     }
     setError("");
-    const body = `Name: ${name.trim()}\nEmail: ${email.trim()}\nBusiness type: ${business}\nBudget: ${budget.trim() || "not specified"}\n\n${message.trim()}`;
-    const subject = `New project: ${business} - ${name.trim()}`;
-    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setSending(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          business,
+          budget: budget.trim(),
+          message: message.trim(),
+        }),
+      });
+      const data = (await response.json().catch(() => null)) as { error?: string } | null;
+      if (!response.ok) {
+        setError(data?.error ?? "The message could not be sent. Please try again in a moment.");
+        return;
+      }
+      setSent(true);
+    } catch {
+      setError("The message could not be sent. Please try again in a moment.");
+    } finally {
+      setSending(false);
+    }
   }
 
   if (sent) {
@@ -42,8 +63,7 @@ function ContactFields({ presetType, idea }: { presetType: string; idea: string 
       <div className="card border-leaf p-6 text-center">
         <h2 className="mb-3 text-2xl text-leaf">QUEST ACCEPTED!</h2>
         <p className="mb-4 text-[13px]">
-          Your email app should open with your message ready to send. If it didn&apos;t, write to{" "}
-          <b>{contactEmail}</b>.
+          Your message was sent. I&apos;ll reply to the email you gave.
         </p>
         <PixelLink href="/" tone="red">
           BACK TO HOME
@@ -117,11 +137,8 @@ function ContactFields({ presetType, idea }: { presetType: string; idea: string 
         />
       </Field>
       <p className="mb-2 min-h-[18px] text-xs text-berry">{error}</p>
-      <button
-        className="btn"
-        type="submit"
-      >
-        SEND →
+      <button className="btn" type="submit" disabled={sending}>
+        {sending ? "SENDING..." : "SEND →"}
       </button>
     </form>
   );

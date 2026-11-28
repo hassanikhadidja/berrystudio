@@ -7,7 +7,7 @@ import { ChipSet, Chips, PixelImage, PixelLink, Section } from "@/components/ui"
 export function HomePage() {
   return (
     <>
-      <div className="flex min-h-[calc(100svh-64px)] flex-col">
+      <div className="flex min-h-[calc(100svh-64px)] min-w-0 max-w-full flex-col">
         <Hero />
         <Marquee />
       </div>
@@ -170,19 +170,19 @@ export function HomePage() {
         }
         sub="Projects, process and the work in progress."
       >
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
           {socials.map((social) => (
             <a
               key={social.name}
               href={social.href}
               target={social.href.startsWith("http") ? "_blank" : undefined}
               rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="card flex items-center gap-3 p-4 text-ink"
+              className="card flex min-w-0 items-center gap-3 p-4 text-ink"
             >
-              <PixelImage src={social.icon.src} alt="" width={96} height={96} className="h-10 w-10" />
-              <span>
+              <PixelImage src={social.icon.src} alt="" width={96} height={96} className="h-10 w-10 shrink-0" />
+              <span className="min-w-0">
                 <span className="block font-bold">{social.name}</span>
-                <small className="text-sm text-mut">{social.handle}</small>
+                <small className="block text-sm break-words text-mut">{social.handle}</small>
               </span>
             </a>
           ))}

@@ -1,4 +1,4 @@
-export const contactEmail = "contact@exemple.com";
+export const contactEmail = "contact@berrystudio.shop";
 const whatsappMessage = "Hi Berry, I have a project I'd like to talk about.";
 export const whatsappUrl = `https://wa.me/15483993923?text=${encodeURIComponent(whatsappMessage)}`;
 
@@ -677,6 +677,20 @@ export const faqs: { q: string; a: string }[] = [
 
 export const socials: { name: string; handle: string; href: string; icon: Sprite; shadow: string }[] = [
   {
+    name: "WHATSAPP",
+    handle: "+1 (548) 399-3923",
+    href: whatsappUrl,
+    icon: sprite("social-whatsapp.png", ""),
+    shadow: "#25D366",
+  },
+  {
+    name: "EMAIL",
+    handle: contactEmail,
+    href: `mailto:${contactEmail}`,
+    icon: sprite("social-email.png", ""),
+    shadow: "#E8202A",
+  },
+  {
     name: "INSTAGRAM",
     handle: "@strawb.dev",
     href: "https://www.instagram.com/strawb.dev/",
@@ -696,13 +710,6 @@ export const socials: { name: string; handle: string; href: string; icon: Sprite
     href: "https://www.youtube.com/channel/UCEt7mRObbZ4R8yUAltu7APQ",
     icon: sprite("social-youtube.png", ""),
     shadow: "#E8202A",
-  },
-  {
-    name: "WHATSAPP",
-    handle: "+1 (548) 399-3923",
-    href: whatsappUrl,
-    icon: sprite("social-whatsapp.png", ""),
-    shadow: "#25D366",
   },
 ];
 

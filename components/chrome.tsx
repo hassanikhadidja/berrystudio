@@ -76,7 +76,7 @@ export function Header() {
 }
 
 function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
 
   useEffect(() => {
     setDark(document.documentElement.getAttribute("data-theme") === "dark");
