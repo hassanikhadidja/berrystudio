@@ -6,7 +6,8 @@ import { PixelImage, PixelLink } from "@/components/ui";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Berry is the developer and designer behind Berry Studio. React, Next.js, branding and pixel art.",
+    "Berry is the developer and designer behind Berry Studio, a public web studio for websites, online stores, and web apps.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

@@ -5,7 +5,8 @@ import { ContactForm } from "@/components/contact-form";
 
 export const metadata: Metadata = {
   title: "Start your project",
-  description: "Tell Berry Studio about your project and get a reply by email.",
+  description: "Contact Berry Studio about a website, online store, or web app. Email contact@berrystudio.shop.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

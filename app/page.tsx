@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { HomePage } from "@/components/home";
+import { siteDescription } from "@/lib/site";
 
 export const metadata: Metadata = {
-  description:
-    "I'm Berry, a full stack developer. I build online stores and React / Next.js apps with a bit of flavor.",
+  description: siteDescription,
+  alternates: { canonical: "/" },
 };
 
 export default function Page() {

@@ -1,4 +1,7 @@
+export const siteUrl = "https://dev.berrystudio.shop";
 export const contactEmail = "contact@berrystudio.shop";
+export const siteDescription =
+  "Berry Studio is Berry's public web studio. Berry designs and builds websites, online stores, and web apps for shops and brands. Websites with a bit of flavor.";
 const whatsappMessage = "Hi Berry, I have a project I'd like to talk about.";
 export const whatsappUrl = `https://wa.me/15483993923?text=${encodeURIComponent(whatsappMessage)}`;
 

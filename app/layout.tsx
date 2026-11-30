@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow } from "next/font/google";
 import { BackToTop, Footer, Header, ScrollProgress, WhatsAppButton } from "@/components/chrome";
+import { contactEmail, siteDescription, siteUrl, socials } from "@/lib/site";
 import "./globals.css";
 
 const barlow = Barlow({
@@ -10,12 +11,66 @@ const barlow = Barlow({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Berry Studio",
+    default: "Berry Studio – Websites with a bit of flavor",
     template: "%s – Berry Studio",
   },
-  description:
-    "Berry Studio builds fast, polished online stores and web apps for local shops and growing brands.",
+  description: siteDescription,
+  applicationName: "Berry Studio",
+  authors: [{ name: "Berry", url: siteUrl }],
+  creator: "Berry Studio",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    siteName: "Berry Studio",
+    title: "Berry Studio – Websites with a bit of flavor",
+    description: siteDescription,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Berry Studio – Websites with a bit of flavor",
+    description: siteDescription,
+  },
+};
+
+const studioJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "Berry Studio",
+      url: siteUrl,
+      description: siteDescription,
+      inLanguage: "en",
+    },
+    {
+      "@type": "ProfessionalService",
+      name: "Berry Studio",
+      url: siteUrl,
+      description: siteDescription,
+      slogan: "Websites with a bit of flavor.",
+      email: contactEmail,
+      image: `${siteUrl}/opengraph-image.png`,
+      areaServed: "Worldwide",
+      availableLanguage: ["English", "French", "Arabic"],
+      sameAs: socials.map((social) => social.href).filter((href) => href.startsWith("https://")),
+      contactPoint: {
+        "@type": "ContactPoint",
+        email: contactEmail,
+        contactType: "customer support",
+        url: `${siteUrl}/contact`,
+        availableLanguage: ["English", "French", "Arabic"],
+      },
+    },
+  ],
 };
 
 export const viewport: Viewport = {
@@ -35,6 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-bg text-base leading-[1.6] text-ink">
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(studioJsonLd) }} />
         <a className="skip-link" href="#main">
           Skip to content
         </a>
