@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { achievements, faqs, ideas, reviews, skillGroups, socials } from "@/lib/site";
 import { Hero, Marquee } from "@/components/hero";
@@ -27,7 +28,7 @@ export function HomePage() {
           {skillGroups.map((group) => (
             <article key={group.title} className="card p-5">
               <h3 className="mb-3 flex items-center gap-3 text-lg">
-                <PixelImage src={group.icon.src} alt="" width={96} height={96} className="h-11 w-11" />
+                <PixelImage src={group.icon.src} alt={`${group.title} icon`} width={96} height={96} className="h-11 w-11" />
                 {group.title}
               </h3>
               <Chips items={group.items} />
@@ -54,7 +55,14 @@ export function HomePage() {
                 {[...achievements, ...achievements].map((item, index) => (
                   <article key={`${copy}-${index}`} className="flex w-max max-w-[240px] shrink-0 items-center gap-3">
                     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-white p-1">
-                      <img src={item.icon.src} alt="" className="max-h-full max-w-full object-contain" />
+                      <Image
+                        src={item.icon.src}
+                        alt={item.icon.alt}
+                        width={96}
+                        height={96}
+                        sizes="40px"
+                        className="h-10 w-10 object-contain"
+                      />
                     </span>
                     <div className="min-w-0">
                       <strong className="block text-[15px]">{item.title}</strong>
@@ -100,7 +108,7 @@ export function HomePage() {
             >
               <PixelImage
                 src={idea.icon.src}
-                alt=""
+                alt={`${idea.title} icon`}
                 width={96}
                 height={96}
                 className="h-10 w-10"
@@ -108,7 +116,7 @@ export function HomePage() {
               <h3 className="text-xl">{idea.title}</h3>
               <span className="price-pill">{idea.price}</span>
               <p className="col-span-2 col-start-2 mt-3 text-[15px] leading-normal text-mut">{idea.text}</p>
-              <span className="col-span-2 col-start-2 mt-3 text-[15px] font-bold text-berry">{idea.cta}</span>
+              <span className="col-span-2 col-start-2 mt-3 text-[15px] font-bold text-berry-text">{idea.cta}</span>
             </Link>
           ))}
         </div>
@@ -149,7 +157,7 @@ export function HomePage() {
             <details key={item.q} name="faq" open={item.q === "How does it work?"} className="card group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 text-base font-bold">
                 <span>{item.q}</span>
-                <span aria-hidden="true" className="shrink-0 text-[22px] leading-none font-normal text-berry">
+                <span aria-hidden="true" className="shrink-0 text-[22px] leading-none font-normal text-berry-text">
                   <span className="group-open:hidden">+</span>
                   <span className="hidden group-open:inline">−</span>
                 </span>
@@ -179,7 +187,7 @@ export function HomePage() {
               rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
               className="card flex min-w-0 items-center gap-3 p-4 text-ink"
             >
-              <PixelImage src={social.icon.src} alt="" width={96} height={96} className="h-10 w-10 shrink-0" />
+              <PixelImage src={social.icon.src} alt={`${social.name} icon`} width={96} height={96} className="h-10 w-10 shrink-0" />
               <span className="min-w-0">
                 <span className="block font-bold">{social.name}</span>
                 <small className="block text-sm break-words text-mut">{social.handle}</small>

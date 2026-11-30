@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow } from "next/font/google";
 import { BackToTop, Footer, Header, ScrollProgress, WhatsAppButton } from "@/components/chrome";
-import { contactEmail, siteDescription, siteUrl, socials } from "@/lib/site";
+import { CookieNotice } from "@/components/cookie-notice";
+import { contactEmail, siteDescription, siteTitle, siteUrl, socials } from "@/lib/site";
 import "./globals.css";
 
 const barlow = Barlow({
@@ -13,7 +14,7 @@ const barlow = Barlow({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Berry Studio – Websites with a bit of flavor",
+    default: siteTitle,
     template: "%s – Berry Studio",
   },
   description: siteDescription,
@@ -30,13 +31,13 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "Berry Studio",
-    title: "Berry Studio – Websites with a bit of flavor",
+    title: siteTitle,
     description: siteDescription,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Berry Studio – Websites with a bit of flavor",
+    title: siteTitle,
     description: siteDescription,
   },
 };
@@ -100,8 +101,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        <WhatsAppButton />
-        <BackToTop />
+        <aside aria-label="Quick actions">
+          <WhatsAppButton />
+          <BackToTop />
+        </aside>
+        <CookieNotice />
       </body>
     </html>
   );

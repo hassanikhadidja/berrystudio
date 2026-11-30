@@ -1,7 +1,10 @@
 export const siteUrl = "https://dev.berrystudio.shop";
 export const contactEmail = "contact@berrystudio.shop";
 export const siteDescription =
-  "Berry Studio is Berry's public web studio. Berry designs and builds websites, online stores, and web apps for shops and brands. Websites with a bit of flavor.";
+  "Berry Studio builds fast, polished websites, online stores and web apps for local shops and growing brands. Websites with a bit of flavor.";
+// Date the public content last changed. Update it when you edit pages or projects.
+export const contentUpdated = new Date("2026-11-30T00:00:00Z");
+export const siteTitle = "Berry Studio – Websites and online stores with flavor";
 const whatsappMessage = "Hi Berry, I have a project I'd like to talk about.";
 export const whatsappUrl = `https://wa.me/15483993923?text=${encodeURIComponent(whatsappMessage)}`;
 
@@ -625,21 +628,21 @@ export const reviews = [
       "Berry took care of everything: the website, the logo and our brand identity. The result is colorful, playful and exactly the toy-store feel we wanted.",
     initial: "A",
     name: "AJBloks · Toy manufacturer",
-    color: "#E8202A",
+    color: "#E01E28",
   },
   {
     quote:
       "Berry designed and built our online store from scratch. The catalog, the cart and the contact form all work smoothly, and the design fits our brand.",
     initial: "B",
     name: "Badee Beauty · Beauty store",
-    color: "#E8202A",
+    color: "#E01E28",
   },
   {
     quote:
       "Berry turned our idea into a clean, easy-to-use nutrition website. Communication was clear from start to finish and the final result looks professional.",
     initial: "W",
     name: "WELLNEST · Family nutrition, Algiers",
-    color: "#E8202A",
+    color: "#E01E28",
   },
 ];
 

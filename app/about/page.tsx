@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <article className="mx-auto max-w-[760px] px-[18px] py-10 pb-14">
-      <Link href="/" className="mb-6 inline-block text-sm font-bold text-berry">
+      <Link href="/" className="mb-6 inline-block text-sm font-bold text-berry-text">
         ← BACK TO HOME
       </Link>
-      <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-berry uppercase">About</span>
+      <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-berry-text uppercase">About</span>
       <h1 className="mb-6 text-[clamp(32px,6vw,48px)]">
-        About <span className="text-berry">me</span>
+        About <span className="text-berry-text">me</span>
       </h1>
       <div className="mb-2.5 grid items-center gap-6 text-center sm:grid-cols-[200px_1fr] sm:text-left">
         <PixelImage
@@ -51,7 +51,7 @@ export default function AboutPage() {
             key={label}
             className={`grid gap-2.5 px-4 py-3 text-[15px] sm:grid-cols-[140px_1fr] ${index ? "border-t border-line" : ""}`}
           >
-            <dt className="text-xs font-bold tracking-[0.08em] text-berry uppercase">{label}</dt>
+            <dt className="text-xs font-bold tracking-[0.08em] text-berry-text uppercase">{label}</dt>
             <dd>{value}</dd>
           </div>
         ))}

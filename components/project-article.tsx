@@ -23,10 +23,10 @@ export function ProjectArticle({
 
   return (
     <article className="mx-auto max-w-[760px] px-[18px] py-10 pb-14">
-      <Link href="/#projects" className="mb-6 inline-block text-sm font-bold text-berry">
+      <Link href="/#projects" className="mb-6 inline-block text-sm font-bold text-berry-text">
         ← ALL PROJECTS
       </Link>
-      <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-berry uppercase">
+      <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-berry-text uppercase">
         Project {String(project.number).padStart(2, "0")} · {project.category}
       </span>
       <h1 className="mb-3 text-[clamp(32px,6vw,48px)]">{project.title}</h1>
@@ -67,6 +67,7 @@ export function ProjectArticle({
                 width={shot.width}
                 height={shot.height}
                 loading={index === 0 ? "eager" : "lazy"}
+                sizes="(max-width: 1000px) 100vw, 1000px"
                 className="shot-frame"
               />
             ))}
@@ -81,19 +82,19 @@ export function ProjectArticle({
       </div>
 
       <h2 className="mt-8 mb-3 text-[clamp(24px,4vw,32px)]">
-        <em className="text-berry not-italic">Overview</em>
+        <em className="text-berry-text not-italic">Overview</em>
       </h2>
       <p>{project.story}</p>
 
       {project.features.length ? (
         <>
           <h2 className="mt-8 mb-3 text-[clamp(24px,4vw,32px)]">
-            &lt;<em className="text-berry not-italic">Features</em> /&gt;
+            &lt;<em className="text-berry-text not-italic">Features</em> /&gt;
           </h2>
           <ul className="grid gap-2.5">
             {project.features.map((feature) => (
               <li key={feature} className="card flex items-start gap-2.5 px-4 py-3 text-[15px]">
-                <span aria-hidden="true" className="text-berry">
+                <span aria-hidden="true" className="text-berry-text">
                   ★
                 </span>
                 <span>{feature}</span>
@@ -125,10 +126,10 @@ export function ProjectArticle({
       </div>
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-3 text-sm font-bold">
-        <Link href={`/projects/${prev.slug}`} className="text-berry">
+        <Link href={`/projects/${prev.slug}`} className="text-berry-text">
           ← {prev.title}
         </Link>
-        <Link href={`/projects/${next.slug}`} className="text-berry">
+        <Link href={`/projects/${next.slug}`} className="text-berry-text">
           {next.title} →
         </Link>
       </div>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { createContext, useContext, useState, type ReactNode } from "react";
 
 export function PixelImage({ className = "", alt, ...props }: ImageProps) {
-  return <Image {...props} alt={alt} unoptimized className={`pixelated ${className}`} />;
+  return <Image {...props} alt={alt} className={`pixelated ${className}`} />;
 }
 
 export function PixelLink({
@@ -55,10 +55,10 @@ export function Section({
   return (
     <section id={id} className={`py-3${wash === "red" ? " section-berry" : ""}`}>
       <div className="mx-auto max-w-[1000px] px-[18px]">
-        <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-berry uppercase">
+        <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-berry-text uppercase">
           {level}
         </span>
-        <h2 className="mb-2 text-[clamp(26px,6.4vw,36px)] [&_em]:text-berry [&_em]:not-italic">
+        <h2 className="mb-2 text-[clamp(26px,6.4vw,36px)] [&_em]:text-berry-text [&_em]:not-italic">
           {title}
         </h2>
         <p className="mb-6 max-w-[40rem] text-mut">{sub}</p>

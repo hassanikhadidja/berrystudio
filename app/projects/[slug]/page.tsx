@@ -27,7 +27,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
   return (
     <Suspense
       fallback={
-        <p className="px-[18px] py-10 text-sm font-semibold text-berry">Loading...</p>
+        <p className="px-[18px] py-10 text-sm font-semibold text-berry-text">Loading...</p>
       }
     >
       <ProjectContent params={params} />

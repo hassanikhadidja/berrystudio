@@ -48,7 +48,7 @@ export function ProjectList() {
                 ))}
               </div>
             ) : null}
-            <span className="mt-3.5 block text-[13px] font-bold tracking-[0.08em] text-berry uppercase">
+            <span className="mt-3.5 block text-[13px] font-bold tracking-[0.08em] text-berry-text uppercase">
               View project →
             </span>
           </Link>

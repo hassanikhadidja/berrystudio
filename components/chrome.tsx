@@ -50,7 +50,7 @@ export function Header() {
                   href={link.href}
                   onClick={() => setOpenPath(null)}
                   className={`nav-link block rounded-lg px-3 py-3 min-[980px]:px-0 min-[980px]:py-0 ${onPage ? "active" : ""}`}
-                  style={link.tone === "red" ? { color: "var(--berry)" } : undefined}
+                  style={link.tone === "red" ? { color: "var(--berry-text)" } : undefined}
                 >
                   {link.label}
                 </Link>

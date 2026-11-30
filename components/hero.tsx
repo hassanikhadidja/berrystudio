@@ -27,7 +27,7 @@ export function Hero() {
         <h1 className="mb-4 text-[clamp(34px,9.2vw,56px)] text-white">
           Websites with a bit of
           <br />
-          <span className="text-berry">flavor</span>.
+          <span className="text-berry-text">flavor</span>.
         </h1>
         <p className="mb-6 max-w-[34rem] text-base leading-relaxed text-[#c5cad3]">
           I&apos;m Berry, a full stack developer. I build fast, polished online stores and web apps
@@ -57,6 +57,7 @@ export function Hero() {
               width={mascot.width}
               height={mascot.height}
               priority
+              sizes="(max-width: 480px) 58vw, 228px"
               className="float-y mx-auto block h-auto max-h-[min(100%,300px)] w-auto max-w-[min(228px,58vw)]"
               style={{ height: "auto" }}
             />

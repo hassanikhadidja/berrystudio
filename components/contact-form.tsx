@@ -109,7 +109,7 @@ function ContactFields({ presetType, idea }: { presetType: string; idea: string 
                 onChange={() => setBusiness(item.value)}
               />
               <span className="choice peer-focus-visible:outline-2 peer-focus-visible:outline-berry">
-                <PixelImage src={item.icon.src} alt="" width={96} height={96} className="h-6 w-6" />
+                <PixelImage src={item.icon.src} alt={`${item.label} icon`} width={96} height={96} className="h-6 w-6" />
                 {item.label}
               </span>
             </label>
@@ -136,7 +136,7 @@ function ContactFields({ presetType, idea }: { presetType: string; idea: string 
           className={inputClass}
         />
       </Field>
-      <p className="mb-2 min-h-[18px] text-xs text-berry">{error}</p>
+      <p className="mb-2 min-h-[18px] text-xs text-berry-text">{error}</p>
       <button className="btn" type="submit" disabled={sending}>
         {sending ? "SENDING..." : "SEND →"}
       </button>

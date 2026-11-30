@@ -6,7 +6,10 @@
   --ink: #f5f5f7;
   --mut: #9aa0ab;
   --line: #262833;
-  --berry: #e8202a;
+  /* Fill red: white text on it passes WCAG AA (4.8:1). */
+  --berry: #e01e28;
+  /* Text red: tuned per theme so small red text passes WCAG AA on the page background and cards. */
+  --berry-text: #f23e47;
   --night: #0b0c12;
   color-scheme: dark;
 }
@@ -17,6 +20,7 @@
   --ink: #111111;
   --mut: #5f6368;
   --line: #e5e5e8;
+  --berry-text: #d41c26;
   color-scheme: light;
 }
 
@@ -28,6 +32,7 @@
   --color-mut: var(--mut);
   --color-line: var(--line);
   --color-berry: var(--berry);
+  --color-berry-text: var(--berry-text);
   --color-night: var(--night);
   --color-pixel: var(--berry);
   --color-coin: var(--berry);
@@ -72,7 +77,7 @@ h3 {
 }
 
 ::selection {
-  background: #e8202a;
+  background: #e01e28;
   color: #fff;
 }
 
@@ -336,7 +341,7 @@ a.card:hover,
   gap: 8px;
   border-radius: 999px;
   background: #25d366;
-  color: #fff;
+  color: #0b0c12; /* dark text: white on this green is only 1.98:1 */
   padding: 10px 14px;
   font-size: 13px;
   font-weight: 700;
