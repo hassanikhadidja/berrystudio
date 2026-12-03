@@ -78,13 +78,13 @@ export const viewport: Viewport = {
   themeColor: "#E8202A",
 };
 
-const themeBoot = `(function(){try{if(localStorage.getItem("bs-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})();`;
+const themeBoot = `(function(){try{if(localStorage.getItem("bs-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${barlow.variable} h-full antialiased`}

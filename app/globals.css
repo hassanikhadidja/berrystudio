@@ -370,9 +370,11 @@ a.card:hover,
   display: flex;
   max-width: 100%;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   touch-action: pan-x pan-y;
   scroll-snap-type: x mandatory;
   background: #0b0c12;
+  scrollbar-color: var(--line) transparent;
 }
 
 .shot-frame {
