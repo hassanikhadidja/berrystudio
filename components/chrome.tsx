@@ -119,7 +119,7 @@ export function Footer() {
               <Link href="/#projects">Projects</Link>
             </li>
             <li>
-              <Link href="/#ideas">Services</Link>
+              <Link href="/#services">Services</Link>
             </li>
             <li>
               <Link href="/#faq">FAQ</Link>

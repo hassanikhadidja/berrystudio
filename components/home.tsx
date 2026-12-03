@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { achievements, faqs, ideas, reviews, skillGroups, socials } from "@/lib/site";
+import { achievements, faqs, featuredSkills, ideas, reviews, skillGroups, socials } from "@/lib/site";
 import { Hero, Marquee } from "@/components/hero";
 import { ProjectList } from "@/components/project-list";
 import { ChipSet, Chips, PixelImage, PixelLink, Section } from "@/components/ui";
@@ -14,33 +14,114 @@ export function HomePage() {
       </div>
 
       <Section
-        id="skills"
-        level="01 · Skills"
+        id="services"
+        level="Services"
         title={
           <>
-            &lt;<em>Skills</em> /&gt;
+            &lt;<em>Services</em> /&gt;
           </>
         }
-        sub="What I work with."
+        sub="Choose the package that fits your needs. Each includes its features, benefits, and starting price in USD. Final pricing depends on your project requirements."
       >
-        <ChipSet>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {skillGroups.map((group) => (
-            <article key={group.title} className="card p-5">
-              <h3 className="mb-3 flex items-center gap-3 text-lg">
-                <PixelImage src={group.icon.src} alt={`${group.title} icon`} width={96} height={96} className="h-11 w-11" />
-                {group.title}
-              </h3>
-              <Chips items={group.items} />
-            </article>
+        <div className="grid gap-3 md:grid-cols-2">
+          {ideas.map((idea) => (
+            <Link
+              key={idea.title}
+              href={`/contact?type=${encodeURIComponent(idea.type)}&idea=${encodeURIComponent(idea.title)}`}
+              className="card grid grid-cols-[40px_minmax(0,1fr)_auto] items-start gap-x-3 p-5"
+            >
+              <PixelImage
+                src={idea.icon.src}
+                alt={`${idea.title} icon`}
+                width={96}
+                height={96}
+                className="h-10 w-10"
+              />
+              <h3 className="text-xl leading-tight">{idea.title}</h3>
+              <span className="price-pill self-start">{idea.price}</span>
+              <div className="col-span-3 mt-3 grid gap-2 text-[14px] leading-snug">
+                <p className="font-semibold text-ink">{idea.audience}</p>
+                <p className="text-mut">{idea.problem}</p>
+                <p>
+                  <span className="font-bold text-berry-text">You get: </span>
+                  <span className="text-mut">{idea.delivers}</span>
+                </p>
+              </div>
+              <span className="col-span-3 mt-3 text-[15px] font-bold text-berry-text">{idea.cta}</span>
+            </Link>
           ))}
-          </div>
-        </ChipSet>
+        </div>
       </Section>
 
       <Section
+        id="projects"
+        level="Work"
+        title={
+          <>
+            &lt;<em>Projects</em> /&gt;
+          </>
+        }
+        sub="Selected work."
+      >
+        <ProjectList />
+      </Section>
+
+      <Section
+        id="reviews"
+        wash="red"
+        level="Client reviews"
+        title={
+          <>
+            &lt;Client <em>reviews</em> /&gt;
+          </>
+        }
+        sub="What clients say."
+      >
+        <div className="grid gap-4 md:grid-cols-3">
+          {reviews.map((review) => (
+            <figure key={review.name} className="card p-5">
+              <blockquote className="text-[15px]">“{review.quote}”</blockquote>
+              <figcaption className="mt-4 flex items-center gap-2.5 text-sm">
+                <i
+                  className="grid h-9 w-9 place-items-center rounded-full text-sm font-bold text-white not-italic"
+                  style={{ background: review.color }}
+                >
+                  {review.initial}
+                </i>
+                {review.name}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </Section>
+
+      <section id="skills" className="py-3">
+        <div className="mx-auto max-w-[1000px] px-[18px]">
+          <p className="mb-3 max-w-[40rem] text-sm text-mut">
+            Websites and online stores are built with a small modern stack.
+          </p>
+          <ChipSet>
+            <Chips items={featuredSkills} />
+          </ChipSet>
+          <details className="mt-4">
+            <summary className="w-fit cursor-pointer list-none text-sm font-bold text-berry-text">
+              Technical background
+            </summary>
+            <dl className="mt-3 grid max-w-[40rem] gap-2 text-sm">
+              {skillGroups.map((group) => (
+                <div key={group.title} className="grid gap-0.5 sm:grid-cols-[11rem_1fr]">
+                  <dt className="font-bold">{group.title}</dt>
+                  <dd className="text-mut">{group.items.join(", ")}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        </div>
+      </section>
+
+      <Section
         id="achievements"
-        level="02 · Certifications"
+        level="Credentials"
         title={
           <>
             &lt;<em>Certifications</em> /&gt;
@@ -76,81 +157,6 @@ export function HomePage() {
         </div>
       </Section>
 
-      <Section
-        id="projects"
-        level="03"
-        title={
-          <>
-            &lt;<em>Projects</em> /&gt;
-          </>
-        }
-        sub="Selected work."
-      >
-        <ProjectList />
-      </Section>
-
-      <Section
-        id="ideas"
-        level="Services"
-        title={
-          <>
-            &lt;<em>Project</em> ideas /&gt;
-          </>
-        }
-        sub="Not sure what you need? Here is what I can build for you. Starting prices are in USD, and the final quote depends on your needs."
-      >
-        <div className="grid gap-3 md:grid-cols-2">
-          {ideas.map((idea) => (
-            <Link
-              key={idea.title}
-              href={`/contact?type=${encodeURIComponent(idea.type)}&idea=${encodeURIComponent(idea.title)}`}
-              className="card grid grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-x-3 p-5"
-            >
-              <PixelImage
-                src={idea.icon.src}
-                alt={`${idea.title} icon`}
-                width={96}
-                height={96}
-                className="h-10 w-10"
-              />
-              <h3 className="text-xl">{idea.title}</h3>
-              <span className="price-pill">{idea.price}</span>
-              <p className="col-span-2 col-start-2 mt-3 text-[15px] leading-normal text-mut">{idea.text}</p>
-              <span className="col-span-2 col-start-2 mt-3 text-[15px] font-bold text-berry-text">{idea.cta}</span>
-            </Link>
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        id="reviews"
-        wash="red"
-        level="04 · Client reviews"
-        title={
-          <>
-            &lt;Client <em>reviews</em> /&gt;
-          </>
-        }
-        sub="What clients say."
-      >
-        <div className="grid gap-4 md:grid-cols-3">
-          {reviews.map((review) => (
-            <figure key={review.name} className="card p-5">
-              <blockquote className="text-[15px]">“{review.quote}”</blockquote>
-              <figcaption className="mt-4 flex items-center gap-2.5 text-sm">
-                <i
-                  className="grid h-9 w-9 place-items-center rounded-full text-sm font-bold text-white not-italic"
-                  style={{ background: review.color }}
-                >
-                  {review.initial}
-                </i>
-                {review.name}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </Section>
-
       <Section id="faq" level="Help" title={<>&lt;<em>FAQ</em> /&gt;</>} sub="Quick answers before we start.">
         <div className="grid gap-3">
           {faqs.map((item) => (
@@ -170,7 +176,7 @@ export function HomePage() {
 
       <Section
         id="follow"
-        level="05 · Follow along"
+        level="Follow"
         title={
           <>
             &lt;<em>Follow</em> along /&gt;

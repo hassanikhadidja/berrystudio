@@ -3,7 +3,7 @@ export const contactEmail = "contact@berrystudio.shop";
 export const siteDescription =
   "Berry Studio builds fast, polished websites, online stores and web apps for local shops and growing brands. Websites with a bit of flavor.";
 // Date the public content last changed. Update it when you edit pages or projects.
-export const contentUpdated = new Date("2026-11-30T00:00:00Z");
+export const contentUpdated = new Date("2026-12-03T00:00:00Z");
 export const siteTitle = "Berry Studio – Websites and online stores with flavor";
 const whatsappMessage = "Hi Berry, I have a project I'd like to talk about.";
 export const whatsappUrl = `https://wa.me/15483993923?text=${encodeURIComponent(whatsappMessage)}`;
@@ -26,32 +26,27 @@ const sprite = (src: string, alt: string): Sprite => ({
 });
 
 export const navLinks = [
-  { href: "/about", label: "About" },
-  { href: "/#skills", label: "Skills", tone: "red" as const },
-  { href: "/#achievements", label: "Certifications" },
+  { href: "/#services", label: "Services", tone: "red" as const },
   { href: "/#projects", label: "Projects" },
-  { href: "/#ideas", label: "Ideas", tone: "red" as const },
+  { href: "/about", label: "About" },
   { href: "/#reviews", label: "Reviews" },
   { href: "/#faq", label: "FAQ" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#achievements", label: "Certifications" },
   { href: "/#follow", label: "Follow", tone: "red" as const },
   { href: "/contact", label: "Contact", tone: "red" as const },
 ];
 
-export const marquee = [
-  "REACT",
-  "REDUX",
-  "NEXT.JS",
-  "TYPESCRIPT",
-  "NODE.JS",
-  "EXPRESS",
-  "MONGODB",
-  "TAILWIND",
+export const marquee = ["NEXT.JS", "REACT", "TYPESCRIPT", "NODE.JS", "TAILWIND", "MONGODB", "SEO"];
+
+export const featuredSkills = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Node.js",
+  "Tailwind CSS",
+  "MongoDB",
   "SEO",
-  "PYTHON",
-  "CUDA",
-  "FLUTTER",
-  "LINUX",
-  "CYBERSECURITY",
 ];
 
 export const skillGroups: { title: string; icon: Sprite; items: string[] }[] = [
@@ -145,13 +140,17 @@ export type Project = {
   slug: string;
   number: number;
   group: ProjectGroup;
+  hidden?: boolean;
   title: string;
   category: string;
   summary: string;
   cardLine: string;
   tags: string[];
   url?: string;
-  code?: string;
+  /** Show the first screenshot on the project card. */
+  cover?: boolean;
+  /** Looping clip shown first on the card and the project page. */
+  video?: string;
   shots?: ProjectShot[];
   story: string;
   features: string[];
@@ -169,8 +168,20 @@ export const projects: Project[] = [
     cardLine: "Beauty e-commerce website.",
     tags: ["React", "Redux", "E-commerce"],
     url: "https://badeee.netlify.app/",
-    code: "https://github.com/hassanikhadidja/BADEE-BEAUTY-FRONTEND",
+    cover: true,
     shots: [
+      {
+        src: "/berry/badee-devices.jpg",
+        alt: "Badee Beauty on a phone and a tablet, with the product page and the favorites panel.",
+        width: 1024,
+        height: 576,
+      },
+      {
+        src: "/berry/badee-desktop.jpg",
+        alt: "Badee Beauty desktop storefront, with the shop menu, hero, and cart.",
+        width: 1024,
+        height: 576,
+      },
       {
         src: "/berry/badee-shot.jpg",
         alt: "Badee Beauty online store, with the homepage and a note that it is a live store with 50+ products, a cart, and a mobile-first layout.",
@@ -196,13 +207,13 @@ export const projects: Project[] = [
     slug: "vesper",
     number: 2,
     group: "personal",
+    hidden: true,
     title: "Vesper",
     category: "AI APP · FULL STACK",
     summary: "Interactive storytelling powered by AI, with characters and chat-based play.",
     cardLine: "AI-powered interactive storytelling, full stack.",
     tags: ["Next.js", "AI", "MongoDB"],
     url: "https://chatbot-frontend-olive-kappa.vercel.app/",
-    code: "https://github.com/hassanikhadidja/chatbot-frontend",
     shots: [
       {
         src: "/berry/vesper-shot.jpg",
@@ -243,13 +254,13 @@ export const projects: Project[] = [
     slug: "ajbloks",
     number: 3,
     group: "client",
+    hidden: true,
     title: "AJBloks",
     category: "E-COMMERCE · BRAND IDENTITY",
     summary: "A website, logo and brand identity for a plastic injection toy manufacturer.",
     cardLine: "Website and brand identity for a toy manufacturer.",
     tags: ["Next.js", "E-commerce", "Branding"],
     url: "https://ajbloks-frontend-3xpe.vercel.app/",
-    code: "https://github.com/hassanikhadidja/ajbloks-frontend",
     shots: [
       {
         src: "/berry/ajbloks-shot.jpg",
@@ -289,13 +300,25 @@ export const projects: Project[] = [
     number: 4,
     group: "client",
     title: "WELLNEST",
-    category: "FULL STACK WEBSITE · ALGIERS",
+    category: "FULL STACK WEBSITE",
     summary: "A family nutrition website built on a split front-end and API architecture.",
-    cardLine: "Family nutrition website, Algiers.",
+    cardLine: "Family nutrition website.",
     tags: ["Next.js", "Express", "MongoDB"],
     url: "https://wellnest-hazel.vercel.app/",
-    code: "https://github.com/hassanikhadidja/wellnest",
+    cover: true,
     shots: [
+      {
+        src: "/berry/wellnest-devices.jpg",
+        alt: "WELLNEST on a phone and a tablet, with the nutrition questionnaire and the family homepage.",
+        width: 1024,
+        height: 576,
+      },
+      {
+        src: "/berry/wellnest-desktop.jpg",
+        alt: "WELLNEST desktop homepage, with the family nutrition logo and a mother and children at the table.",
+        width: 1024,
+        height: 576,
+      },
       {
         src: "/berry/wellnest-shot.jpg",
         alt: "WELLNEST homepage, with the family nutrition logo and a mother and children at the table.",
@@ -304,7 +327,7 @@ export const projects: Project[] = [
       },
     ],
     story:
-      "WELLNEST is a nutrition website for families in Algiers. The Next.js front-end talks to a separate Express API, with MongoDB behind it.",
+      "WELLNEST is a nutrition website for families. The Next.js front-end talks to a separate Express API, with MongoDB behind it.",
     features: [
       "Local JSON nutrition data",
       "Email sending through Next.js API routes (Nodemailer)",
@@ -334,6 +357,7 @@ export const projects: Project[] = [
     slug: "racelia",
     number: 5,
     group: "client",
+    hidden: true,
     title: "Racélia",
     category: "FULL STACK WEBSITE",
     summary:
@@ -341,7 +365,6 @@ export const projects: Project[] = [
     cardLine: "Luxury fashion store for an Algerian e-commerce company.",
     tags: ["Next.js", "Express", "MongoDB"],
     url: "https://racelia-f.vercel.app/#home",
-    code: "https://github.com/hassanikhadidja/racelia-F",
     shots: [
       {
         src: "/berry/racelia-shot.jpg",
@@ -382,29 +405,36 @@ export const projects: Project[] = [
     slug: "wedding-invitation",
     number: 6,
     group: "personal",
-    title: "Wedding Invitation",
+    title: "All-Occasion Invitations",
     category: "FRONT-END · ANIMATION",
-    summary: "An animated online wedding invitation you share with a link.",
-    cardLine: "Animated online invitation with a language switch and RSVP form.",
+    summary: "Animated online invitations for any occasion, shared with a link.",
+    cardLine: "Animated invitations with a language switch and RSVP form.",
     tags: ["Next.js", "Animation", "Demo"],
     url: "https://wedding-card-demo2.vercel.app/weddinginvitation.html",
-    code: "https://github.com/hassanikhadidja/wedding-card-demo2",
+    video: "/berry/wedding-invitation.mp4",
+    cover: true,
     shots: [
       {
         src: "/berry/wedding-scroll-1.jpg",
-        alt: "Wedding invitation screens: floral cover for Alex and Diane, and the dress code page.",
+        alt: "Invitation screens: floral cover for Alex and Diane, and the dress code page.",
+        width: 1024,
+        height: 576,
+      },
+      {
+        src: "/berry/wedding-rsvp.jpg",
+        alt: "All-occasion invitation guest list: Google Sheets, an admin dashboard, and live RSVP counts.",
         width: 1024,
         height: 576,
       },
       {
         src: "/berry/wedding-scroll-2b.jpg",
-        alt: "Wedding invitation screens: wax-seal envelope, a note that the invitation is exclusively for you, and the lakeside cover for Alex and Diane.",
+        alt: "Invitation screens: wax-seal envelope, a note that the invitation is exclusively for you, and the lakeside cover for Alex and Diane.",
         width: 1024,
         height: 576,
       },
     ],
     story:
-      "A demo of an online wedding invitation. Guests open an animated envelope, read the details in their language and fill in an RSVP form.",
+      "A demo of online invitations for weddings and other occasions. Guests open an animated envelope, read the details in their language and fill in an RSVP form.",
     features: [
       "Animated envelope opening and a confetti celebration",
       "Language switch",
@@ -437,7 +467,6 @@ export const projects: Project[] = [
     summary: "A marketplace app concept for digital coloring packs, inspired by Etsy.",
     cardLine: "Marketplace concept for digital coloring packs.",
     tags: ["Concept", "E-commerce", "UI/UX"],
-    code: "",
     story:
       "A shop concept for selling digital coloring packs, designed from screenshots of a marketplace app and branded Berry Studio. It covers the whole journey from browsing to buying.",
     features: [
@@ -458,7 +487,6 @@ export const projects: Project[] = [
     summary: "A Linktree-style page for Berry, Graphic Designer.",
     cardLine: "Link-in-bio page for Berry, Graphic Designer.",
     tags: ["Concept", "UI", "Social"],
-    code: "",
     story:
       "A link-in-bio page with the strawberry avatar, a share button and the Berry Studio logo. It gathers socials and products in one place.",
     features: [
@@ -473,17 +501,29 @@ export const projects: Project[] = [
     slug: "my-portfolio",
     number: 10,
     group: "personal",
-    title: "My Portfolio",
+    title: "Portfolio",
     category: "WEBSITE · PORTFOLIO",
     summary: "A bilingual portfolio website in English and French.",
-    cardLine: "My bilingual portfolio website, English and French.",
+    cardLine: "Bilingual portfolio website, English and French.",
     tags: ["React", "Vite", "Framer Motion"],
     url: "https://portfolio-ruddy-six-33.vercel.app/",
-    code: "https://github.com/hassanikhadidja/portfolio",
+    cover: true,
     shots: [
       {
-        src: "/berry/portfolio-shot.jpg",
-        alt: "Berry Studio portfolio homepage, with the strawberry mascot, project inquiry button, and client notes.",
+        src: "/berry/portfolio-devices.jpg",
+        alt: "Portfolio on a phone and a tablet, with project cards and a project inquiry form.",
+        width: 1024,
+        height: 576,
+      },
+      {
+        src: "/berry/portfolio-desktop.jpg",
+        alt: "Portfolio homepage on a desktop, with the name, project inquiry button, and client notes.",
+        width: 1024,
+        height: 576,
+      },
+      {
+        src: "/berry/portfolio-banner.jpg",
+        alt: "Portfolio homepage with the Berry Studio logo and links to social profiles.",
         width: 1024,
         height: 576,
       },
@@ -508,16 +548,18 @@ export const projects: Project[] = [
   },
 ];
 
+export const publicProjects = projects.filter((project) => !project.hidden);
+
 export function getProject(slug: string) {
-  return projects.find((project) => project.slug === slug);
+  return publicProjects.find((project) => project.slug === slug);
 }
 
 export function projectNeighbors(slug: string) {
-  const index = projects.findIndex((project) => project.slug === slug);
-  if (index < 0) return { prev: projects[projects.length - 1], next: projects[0] };
+  const index = publicProjects.findIndex((project) => project.slug === slug);
+  if (index < 0) return { prev: publicProjects[publicProjects.length - 1], next: publicProjects[0] };
   return {
-    prev: projects[(index + projects.length - 1) % projects.length],
-    next: projects[(index + 1) % projects.length],
+    prev: publicProjects[(index + publicProjects.length - 1) % publicProjects.length],
+    next: publicProjects[(index + 1) % publicProjects.length],
   };
 }
 
@@ -525,7 +567,9 @@ export const ideas: {
   title: string;
   type: string;
   price: string;
-  text: string;
+  audience: string;
+  problem: string;
+  delivers: string;
   icon: Sprite;
   cta: string;
 }[] = [
@@ -533,7 +577,9 @@ export const ideas: {
     title: "Portfolio",
     type: "Personal portfolio",
     price: "FROM $150",
-    text: "Show your work on a site that feels like you.",
+    audience: "For freelancers, designers, photographers and creatives",
+    problem: "Your best work is buried in drives, DMs and Instagram highlights.",
+    delivers: "A personal site with your selected projects, about page and a clear contact path.",
     icon: sprite("idea-portfolio.png", ""),
     cta: "Start this project →",
   },
@@ -541,7 +587,9 @@ export const ideas: {
     title: "E-commerce store",
     type: "Online store / e-commerce",
     price: "FROM $600",
-    text: "Catalog, cart, checkout and an admin dashboard.",
+    audience: "For shops and brands that sell products online",
+    problem: "You need a real store, not a form and a bank transfer.",
+    delivers: "A catalog, cart, checkout and an admin dashboard to manage orders.",
     icon: sprite("idea-store.png", ""),
     cta: "Start this project →",
   },
@@ -549,7 +597,9 @@ export const ideas: {
     title: "Landing page",
     type: "Landing page",
     price: "FROM $100",
-    text: "One page, one goal: turn visitors into clients.",
+    audience: "For launches, offers and one clear campaign",
+    problem: "A full website is too much when you only need one conversion.",
+    delivers: "One focused page built to turn visitors into leads or buyers.",
     icon: sprite("idea-landing.png", ""),
     cta: "Start this project →",
   },
@@ -557,7 +607,9 @@ export const ideas: {
     title: "Wedding invitation",
     type: "Wedding invitation",
     price: "FROM $80",
-    text: "An animated online invitation you share with a link.",
+    audience: "For couples planning a wedding",
+    problem: "Paper invites and group chats get messy fast.",
+    delivers: "An animated online invitation you share with a link, with RSVP when you need it.",
     icon: sprite("idea-wedding.png", ""),
     cta: "Start this project →",
   },
@@ -565,7 +617,9 @@ export const ideas: {
     title: "Business website",
     type: "Brand / company website",
     price: "FROM $300",
-    text: "A clear, professional site for your company or brand.",
+    audience: "For local businesses and growing brands",
+    problem: "Without a clear site, you look less serious than you are.",
+    delivers: "A professional site that explains who you are, what you offer and how to reach you.",
     icon: sprite("idea-business.png", ""),
     cta: "Start this project →",
   },
@@ -573,7 +627,9 @@ export const ideas: {
     title: "Booking website",
     type: "Web app / platform",
     price: "FROM $500",
-    text: "Let clients book appointments online.",
+    audience: "For salons, consultants, clinics and coaches",
+    problem: "Booking over DMs and calls wastes time and loses appointments.",
+    delivers: "An online booking flow so clients pick a slot themselves.",
     icon: sprite("idea-booking.png", ""),
     cta: "Start this project →",
   },
@@ -581,7 +637,9 @@ export const ideas: {
     title: "AI chatbot app",
     type: "Web app / platform",
     price: "FROM $700",
-    text: "Chat or storytelling apps powered by AI.",
+    audience: "For products and brands that need chat or storytelling",
+    problem: "A static page cannot answer questions or guide users.",
+    delivers: "A custom AI chat or story experience built around your use case.",
     icon: sprite("idea-chat.png", ""),
     cta: "Start this project →",
   },
@@ -589,7 +647,9 @@ export const ideas: {
     title: "Admin dashboard",
     type: "Web app / platform",
     price: "FROM $500",
-    text: "Manage your orders, users and content in one place.",
+    audience: "For stores and apps that need day-to-day control",
+    problem: "Orders, users and content are scattered across tools and spreadsheets.",
+    delivers: "One place to manage orders, users and content.",
     icon: sprite("idea-admin.png", ""),
     cta: "Start this project →",
   },
@@ -597,7 +657,9 @@ export const ideas: {
     title: "Logo & brand identity",
     type: "Logo / brand identity",
     price: "FROM $60",
-    text: "A logo, colors and a visual style that people remember.",
+    audience: "For new businesses and simple rebrands",
+    problem: "You have no consistent look that people remember.",
+    delivers: "A logo, colors and a simple visual style you can use everywhere.",
     icon: sprite("idea-logo.png", ""),
     cta: "Start this project →",
   },
@@ -605,7 +667,9 @@ export const ideas: {
     title: "Your own idea",
     type: "Other",
     price: "CUSTOM QUOTE",
-    text: "Something else in mind? Tell me and we will shape it together.",
+    audience: "For anyone with a specific brief",
+    problem: "Your project does not fit a ready-made package.",
+    delivers: "A scoped custom build quoted around your goals.",
     icon: sprite("idea-custom.png", ""),
     cta: "Let's talk →",
   },
@@ -641,7 +705,7 @@ export const reviews = [
     quote:
       "Berry turned our idea into a clean, easy-to-use nutrition website. Communication was clear from start to finish and the final result looks professional.",
     initial: "W",
-    name: "WELLNEST · Family nutrition, Algiers",
+    name: "WELLNEST · Family nutrition",
     color: "#E01E28",
   },
 ];

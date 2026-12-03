@@ -14,7 +14,6 @@ export function ProjectArticle({
 }) {
   const host = project.url?.replace(/^https?:\/\//, "") ?? project.title.toLowerCase();
   const showVisit = Boolean(project.url);
-  const showCode = Boolean(project.code) || project.group === "client";
   const contactType = project.category.includes("E-COMMERCE")
     ? "Online store / e-commerce"
     : project.category.includes("BRAND")
@@ -31,23 +30,10 @@ export function ProjectArticle({
       </span>
       <h1 className="mb-3 text-[clamp(32px,6vw,48px)]">{project.title}</h1>
       <p className="mb-6 text-mut">{project.summary}</p>
-      {showVisit || showCode ? (
-        <div className="flex flex-wrap gap-3">
-          {showVisit ? (
-            <PixelLink href={project.url!} external>
-              VISIT LIVE SITE
-            </PixelLink>
-          ) : null}
-          {showCode ? (
-            project.code ? (
-              <PixelLink href={project.code} external tone="red">
-                PROJECT CODE
-              </PixelLink>
-            ) : (
-              <span className="btn ghost">PROJECT CODE</span>
-            )
-          ) : null}
-        </div>
+      {showVisit ? (
+        <PixelLink href={project.url!} external>
+          VISIT LIVE SITE
+        </PixelLink>
       ) : null}
 
       <div className="card mt-6 overflow-hidden">
@@ -57,16 +43,40 @@ export function ProjectArticle({
           <i className="block h-2.5 w-2.5 rounded-full bg-leaf" />
           <span className="ml-2 truncate">{host}</span>
         </div>
-        {project.shots?.length ? (
+        {project.video || project.shots?.length ? (
           <div className="shot-scroll" tabIndex={0} aria-label="Project screenshots">
-            {project.shots.map((shot, index) => (
+            {project.shots?.[0] ? (
+              <Image
+                key={project.shots[0].src}
+                src={project.shots[0].src}
+                alt={project.shots[0].alt}
+                width={project.shots[0].width}
+                height={project.shots[0].height}
+                loading="eager"
+                sizes="(max-width: 1000px) 100vw, 1000px"
+                className="shot-frame"
+              />
+            ) : null}
+            {project.video ? (
+              <video
+                src={project.video}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                aria-label={`${project.title} demo, playing on repeat`}
+                className="shot-frame bg-black"
+              />
+            ) : null}
+            {project.shots?.slice(project.shots[0] ? 1 : 0).map((shot) => (
               <Image
                 key={shot.src}
                 src={shot.src}
                 alt={shot.alt}
                 width={shot.width}
                 height={shot.height}
-                loading={index === 0 ? "eager" : "lazy"}
+                loading="lazy"
                 sizes="(max-width: 1000px) 100vw, 1000px"
                 className="shot-frame"
               />
